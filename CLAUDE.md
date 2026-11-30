@@ -161,6 +161,7 @@ When `--fusions` is enabled, the workflow:
 **Assembly**:
 
 - `--long_read_assembler`: Assembler(s) to use, comma-separated (default: `bambu`; options: `bambu`, `lraa`, `stringtie`)
+- `--stringtie_nascent`: Enable StringTie 3 nascent-aware mode (`-N`) for long-read assembly (default: true)
 
 **Bambu Assembly**:
 
@@ -171,7 +172,7 @@ When `--fusions` is enabled, the workflow:
 **Transcriptome Curation (SQANTI3)**:
 
 - `--skip_sqanti3`: Skip SQANTI3 QC/filter/rescue (default: false)
-- `--sqanti3_filter_type`: Filter strategy — `'ml'` (machine learning) or `'rules'` (default: 'ml')
+- `--sqanti3_filter_type`: Filter strategy — `'rules'` (rules-based) or `'ml'` (machine learning) (default: 'rules')
 
 **ORF Prediction**:
 

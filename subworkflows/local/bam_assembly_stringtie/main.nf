@@ -1,4 +1,4 @@
-// transcript assembly and quant with stringtie (short-read only for now)
+// transcript assembly and quant with stringtie (long-read and short-read)
 include { STRINGTIE_STRINGTIE } from '../../../modules/nf-core/stringtie/stringtie/main'
 include { STRINGTIE_MERGE     } from '../../../modules/nf-core/stringtie/merge/main'
 include { GFFCOMPARE          } from '../../../modules/nf-core/gffcompare/main'
@@ -10,15 +10,20 @@ workflow BAM_ASSEMBLY_STRINGTIE {
     skip_multisample // val
     sample_count // val
     ref_fai // val: path(genome fai)
+    mode // val: StringTie mode list, e.g. ['long-reads-assembly'] or []
 
     main:
     ch_versions = channel.empty()
     stringtie_out_ch = channel.empty()
+    is_long_read = (mode instanceof List) ? mode.contains('long-reads-assembly') : (mode?.toString()?.contains('long-reads-assembly') ?: false)
+    stringtie_bam_ch = ch_bam.map { meta, bam ->
+        is_long_read ? [meta, [], bam] : [meta, bam, []]
+    }
     STRINGTIE_STRINGTIE(
-        ch_bam,
+        stringtie_bam_ch,
+        mode,
         ref_gtf,
     )
-    ch_versions = ch_versions.mix(STRINGTIE_STRINGTIE.out.versions)
     if (skip_multisample || sample_count == 1) {
         stringtie_out_ch = stringtie_out_ch.mix(STRINGTIE_STRINGTIE.out.transcript_gtf)
     }

@@ -166,6 +166,7 @@ workflow PROTEOMEGENERATOR3 {
                     params.skip_multisample,
                     sample_count,
                     ref_fai,
+                    ['long-reads-assembly'],
                 )
                 ch_versions = ch_versions.mix(BAM_ASSEMBLY_STRINGTIE_LR.out.versions)
                 assembly_ch = assembly_ch.mix(BAM_ASSEMBLY_STRINGTIE_LR.out.gtf.map { meta, gtf -> [meta + [tool: 'stringtie_lr'], gtf] })
@@ -181,6 +182,7 @@ workflow PROTEOMEGENERATOR3 {
                     params.skip_multisample,
                     sample_count,
                     ref_fai,
+                    [],
                 )
                 ch_versions = ch_versions.mix(BAM_ASSEMBLY_STRINGTIE_SR.out.versions)
                 // combine LR and SR assemblies
