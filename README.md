@@ -161,7 +161,7 @@ Short-read transcripts are assembled using StringTie and the resulting ORF predi
 
 ### Long-read assembler selection
 
-By default, the pipeline uses [Bambu](https://github.com/GoekeLab/bambu) for long-read transcript assembly. You can select an alternative assembler using the `--long_read_assembler` parameter:
+By default, the pipeline uses [StringTie 3](https://ccb.jhu.edu/software/stringtie/) for long-read transcript assembly. You can select an alternative assembler using the `--long_read_assembler` parameter:
 
 ```bash
 nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
@@ -175,9 +175,9 @@ nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
 
 Available options:
 
-- `bambu` (default): Guided and de novo transcript assembly with Bambu. Supports multi-sample merging and novel discovery rate (NDR) tuning.
+- `stringtie` (default): [StringTie 3](https://ccb.jhu.edu/software/stringtie/) for long-read transcript assembly (uses nascent-aware `-N` mode by default; disable with `--stringtie_nascent false`).
+- `bambu`: Guided and de novo transcript assembly with [Bambu](https://github.com/GoekeLab/bambu). Supports multi-sample merging and novel discovery rate (NDR) tuning.
 - `lraa`: [LRAA](https://github.com/TrinityCTAT/LRAA) (Long Read Assembly and Annotation) for transcript assembly.
-- `stringtie`: [StringTie 3](https://ccb.jhu.edu/software/stringtie/) for long-read transcript assembly (uses nascent-aware `-N` mode by default; disable with `--stringtie_nascent false`).
 
 You can also run multiple assemblers simultaneously by providing a comma-separated list:
 
@@ -217,7 +217,7 @@ I have highlighted the following options here:
 14. `min_orf_len`: minimum ORF length (in amino acids) for Transdecoder [default: 100]
 15. `min_lr_cts`: minimum full-length read counts for Bambu transcript filtering [default: 1.0]
 16. `min_stringtie_tpm`: minimum TPM for StringTie transcript merging [default: 1.0]
-17. `long_read_assembler`: select the long-read transcript assembler [default: bambu]. Options: `bambu`, `lraa`, `stringtie`.
+17. `long_read_assembler`: select the long-read transcript assembler [default: stringtie]. Options: `stringtie`, `bambu`, `lraa`.
 18. `stringtie_nascent`: enable StringTie 3 nascent-aware mode (`-N`) for long-read assembly [default: true]. Pass `--stringtie_nascent false` to disable.
 19. `sqanti3_filter_type`: SQANTI3 transcriptome filtering strategy [default: `rules`]. Options: `rules`, `ml`.
 20. `skip_sqanti3`: skip SQANTI3 QC/filter/rescue curation [default: false]

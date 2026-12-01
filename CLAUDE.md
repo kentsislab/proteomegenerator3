@@ -160,7 +160,7 @@ When `--fusions` is enabled, the workflow:
 
 **Assembly**:
 
-- `--long_read_assembler`: Assembler(s) to use, comma-separated (default: `bambu`; options: `bambu`, `lraa`, `stringtie`)
+- `--long_read_assembler`: Assembler(s) to use, comma-separated (default: `stringtie`; options: `stringtie`, `bambu`, `lraa`)
 - `--stringtie_nascent`: Enable StringTie 3 nascent-aware mode (`-N`) for long-read assembly (default: true)
 
 **Bambu Assembly**:

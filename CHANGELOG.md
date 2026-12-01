@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated `nf-core/stringtie/stringtie` and `nf-core/stringtie/merge` modules to StringTie 3.0.3 (with 3-input `[meta, srbam, lrbam]`, `mode`, `annotation_gtf` interface and `topic: versions`).
 - `BAM_ASSEMBLY_STRINGTIE_LR:STRINGTIE_STRINGTIE` now runs StringTie 3.0.3 with `-L -N` (when `--stringtie_nascent` is true) and `ext.skip_ballgown = true`, avoiding the StringTie 3.0.3 segfault (exit 139) when `-N` is combined with `-b`.
 - Switched union/cohort GTF merging in `GTF_MERGE_SQANTI` (and `GTF_MERGE_ORFS_ONLY`) from `LRAA_MERGE` to `STRINGTIE_MERGE` with expression/coverage/intron-retention cut-offs disabled (`-c 0 -F 0 -T 0 -f 0 -i`), publishing to `transcriptome/raw/stringtie_merge`.
+- Changed default `--long_read_assembler` from `'bambu'` to `'stringtie'` (StringTie 3.0.3).
 - Changed default `--sqanti3_filter_type` from `'ml'` to `'rules'` (rules-based SQANTI3 filtering).
 - Updated `--include_single_exons` schema description to clarify that when `false`, assembled mono-exonic transcripts are filtered out by SQANTI3 while matching reference single-exon transcripts may be retained via rescue.
 

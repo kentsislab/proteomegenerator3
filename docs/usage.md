@@ -48,11 +48,11 @@ An [example samplesheet](../assets/samplesheet.csv) has been provided with the p
 
 The pipeline supports three long-read transcript assemblers, selected via the `--long_read_assembler` parameter:
 
-| Assembler   | Description                                                                                                          |
-| ----------- | -------------------------------------------------------------------------------------------------------------------- |
-| `bambu`     | (default) Guided and de novo transcript assembly. Supports multi-sample merging, NDR tuning, and read class caching. |
-| `lraa`      | [LRAA](https://github.com/TrinityCTAT/LRAA) for long-read assembly and annotation.                                   |
-| `stringtie` | [StringTie 3](https://ccb.jhu.edu/software/stringtie/) long-read mode (nascent-aware `-N` enabled by default; disable with `--stringtie_nascent false`). |
+| Assembler   | Description                                                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `stringtie` | (default) [StringTie 3](https://ccb.jhu.edu/software/stringtie/) long-read mode (nascent-aware `-N` enabled by default; disable with `--stringtie_nascent false`). |
+| `bambu`     | Guided and de novo transcript assembly. Supports multi-sample merging, NDR tuning, and read class caching.                                                         |
+| `lraa`      | [LRAA](https://github.com/TrinityCTAT/LRAA) for long-read assembly and annotation.                                                                                 |
 
 You can run multiple assemblers simultaneously by providing a comma-separated list (e.g. `bambu,lraa,stringtie`). When multiple assemblers are selected, assemblies are merged across assemblers into a unified transcriptome before ORF prediction.
 

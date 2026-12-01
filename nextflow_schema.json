@@ -284,7 +284,7 @@
             "properties": {
                 "long_read_assembler": {
                     "type": "string",
-                    "default": "bambu",
+                    "default": "stringtie",
                     "pattern": "^(bambu|lraa|stringtie)(,(bambu|lraa|stringtie))*$",
                     "description": "Long-read transcript assembler(s) to use. Comma-separated for multiple (e.g. 'bambu,lraa,stringtie')."
                 },
