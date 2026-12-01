@@ -52,7 +52,7 @@ The pipeline supports three long-read transcript assemblers, selected via the `-
 | ----------- | -------------------------------------------------------------------------------------------------------------------- |
 | `bambu`     | (default) Guided and de novo transcript assembly. Supports multi-sample merging, NDR tuning, and read class caching. |
 | `lraa`      | [LRAA](https://github.com/TrinityCTAT/LRAA) for long-read assembly and annotation.                                   |
-| `stringtie` | [StringTie](https://ccb.jhu.edu/software/stringtie/) long-read mode.                                                 |
+| `stringtie` | [StringTie 3](https://ccb.jhu.edu/software/stringtie/) long-read mode (nascent-aware `-N` enabled by default; disable with `--stringtie_nascent false`). |
 
 You can run multiple assemblers simultaneously by providing a comma-separated list (e.g. `bambu,lraa,stringtie`). When multiple assemblers are selected, assemblies are merged across assemblers into a unified transcriptome before ORF prediction.
 
@@ -100,10 +100,10 @@ nextflow run kentsislab/proteomegenerator3 \
    --fasta <REF_GENOME> \
    --gtf <REF_GTF> \
    --outdir results \
-   --sqanti3_filter_type rules
+   --sqanti3_filter_type ml
 ```
 
-Use `--sqanti3_filter_type` to choose the SQANTI3 filter strategy: `'ml'` (machine learning, default) or `'rules'`. Use `--skip_sqanti3` to skip curation entirely and use the reannotated GTF directly, or `--skip_union_assembly` to skip the union merge step across assemblers.
+Use `--sqanti3_filter_type` to choose the SQANTI3 filter strategy: `'rules'` (rules-based, default) or `'ml'` (machine learning). Use `--skip_sqanti3` to skip curation entirely and use the reannotated GTF directly, or `--skip_union_assembly` to skip the union merge step across assemblers.
 
 ## QC-only mode
 
@@ -179,7 +179,7 @@ nextflow pull kentsislab/proteomegenerator3
 
 It is a good idea to specify the pipeline version when running the pipeline on your data. This ensures that a specific version of the pipeline code and software are used when you run your pipeline. If you keep using the same tag, you'll be running the same version of the pipeline, even if there have been changes to the code since.
 
-First, go to the [kentsislab/proteomegenerator3 releases page](https://github.com/kentsislab/proteomegenerator3/releases) and find the latest pipeline version - numeric only (eg. `1.3.2`). Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 1.3.2`. Of course, you can switch to another version by changing the number after the `-r` flag.
+First, go to the [kentsislab/proteomegenerator3 releases page](https://github.com/kentsislab/proteomegenerator3/releases) and find the latest pipeline version - numeric only (eg. `1.4.0`). Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 1.4.0`. Of course, you can switch to another version by changing the number after the `-r` flag.
 
 This version number will be logged in reports when you run the pipeline, so that you'll know what you used when you look back in the future. For example, at the bottom of the MultiQC reports.
 
