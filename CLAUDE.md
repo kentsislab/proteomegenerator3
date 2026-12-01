@@ -20,7 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Basic execution:
 
 ```bash
-nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
+nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
   -profile <docker/singularity/.../institute> \
   --input samplesheet.csv \
   --fasta <REF_GENOME> \
@@ -160,7 +160,8 @@ When `--fusions` is enabled, the workflow:
 
 **Assembly**:
 
-- `--long_read_assembler`: Assembler(s) to use, comma-separated (default: `bambu`; options: `bambu`, `lraa`, `stringtie`)
+- `--long_read_assembler`: Assembler(s) to use, comma-separated (default: `stringtie`; options: `stringtie`, `bambu`, `lraa`)
+- `--stringtie_nascent`: Enable StringTie 3 nascent-aware mode (`-N`) for long-read assembly (default: true)
 
 **Bambu Assembly**:
 
@@ -171,7 +172,7 @@ When `--fusions` is enabled, the workflow:
 **Transcriptome Curation (SQANTI3)**:
 
 - `--skip_sqanti3`: Skip SQANTI3 QC/filter/rescue (default: false)
-- `--sqanti3_filter_type`: Filter strategy — `'ml'` (machine learning) or `'rules'` (default: 'ml')
+- `--sqanti3_filter_type`: Filter strategy — `'rules'` (rules-based) or `'ml'` (machine learning) (default: 'rules')
 
 **ORF Prediction**:
 

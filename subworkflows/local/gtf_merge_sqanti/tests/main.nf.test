@@ -16,7 +16,7 @@ nextflow_pipeline {
                 isoforms_gtf = 'https://raw.githubusercontent.com/ConesaLab/SQANTI3/master/test/test_data/isoforms/test_isoforms.gtf'
                 ref_gtf      = 'https://raw.githubusercontent.com/ConesaLab/SQANTI3/master/test/test_data/reference/test_reference.gtf'
                 ref_fasta    = 'https://raw.githubusercontent.com/ConesaLab/SQANTI3/master/test/test_data/genome/genome_test.fasta'
-                sqanti3_filter_type = 'ml'
+                sqanti3_filter_type = 'rules'
             }
         }
 

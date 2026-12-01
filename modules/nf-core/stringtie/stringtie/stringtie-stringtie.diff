@@ -1,0 +1,35 @@
+Changes in component 'nf-core/stringtie/stringtie'
+'modules/nf-core/stringtie/stringtie/meta.yml' is unchanged
+'modules/nf-core/stringtie/stringtie/environment.yml' is unchanged
+Changes in 'stringtie/stringtie/main.nf':
+--- modules/nf-core/stringtie/stringtie/main.nf
++++ modules/nf-core/stringtie/stringtie/main.nf
+@@ -30,7 +30,7 @@
+     def args2     = task.ext.args2 ?: ''
+     prefix        = task.ext.prefix ?: "${meta.id}"
+     def reference = annotation_gtf ? "-G $annotation_gtf" : ""
+-    def ballgown  = annotation_gtf ? "-b ${prefix}.ballgown" : ""
++    def ballgown  = (annotation_gtf && !(task.ext.skip_ballgown ?: false)) ? "-b ${prefix}.ballgown" : ""
+     def coverage  = annotation_gtf ? "-C ${prefix}.coverage.gtf" : ""
+ 
+     // atleast one bam must be provided
+@@ -98,12 +98,13 @@
+     stub:
+     prefix = task.ext.prefix ?: "${meta.id}"
+     def has_annotation = annotation_gtf ? true : false
++    def emit_ballgown = has_annotation && !(task.ext.skip_ballgown ?: false)
+ 
+     """
+     touch ${prefix}.transcripts.gtf
+     touch ${prefix}.gene.abundance.txt
+     ${has_annotation ? "touch ${prefix}.coverage.gtf" : ''}
+-    ${has_annotation ? "mkdir -p ${prefix}.ballgown" : ''}
+-    ${has_annotation ? "touch ${prefix}.ballgown/e_data.ctab ${prefix}.ballgown/i_data.ctab ${prefix}.ballgown/t_data.ctab ${prefix}.ballgown/e2t.ctab ${prefix}.ballgown/i2t.ctab" : ''}
++    ${emit_ballgown ? "mkdir -p ${prefix}.ballgown" : ''}
++    ${emit_ballgown ? "touch ${prefix}.ballgown/e_data.ctab ${prefix}.ballgown/i_data.ctab ${prefix}.ballgown/t_data.ctab ${prefix}.ballgown/e2t.ctab ${prefix}.ballgown/i2t.ctab" : ''}
+     """
+ }
+
+'modules/nf-core/stringtie/stringtie/tests/main.nf.test' is unchanged
+'modules/nf-core/stringtie/stringtie/tests/main.nf.test.snap' is unchanged
+************************************************************

@@ -76,7 +76,7 @@ Now, you can run the pipeline using:
 <!-- TODO nf-core: update the following command to include all required parameters for a minimal example -->
 
 ```bash
-nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
+nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
    -profile <docker/singularity/.../institute> \
    --input samplesheet.csv \
    --fasta <REF_GENOME> \
@@ -94,13 +94,13 @@ Where `REF_GENOME` and `REF_GTF` are the reference genome and transcriptome resp
 To see all optional parameters that could be used with the pipeline and their explanations, use the help menu:
 
 ```bash
-nextflow run kentsislab/proteomegenerator3 -r 1.3.2 --help
+nextflow run kentsislab/proteomegenerator3 -r 1.4.0 --help
 ```
 
 This options can be run using flags. For example:
 
 ```bash
-nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
+nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
    -profile <docker/singularity/.../institute> \
    --input samplesheet.csv \
    --fasta <REF_GENOME> \
@@ -114,7 +114,7 @@ Will pre-filter the bam file before transcript assembly is performed on mapq and
 As another example, you can skip multi-sample transcript merging and process each sample independently:
 
 ```bash
-nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
+nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
    -profile <docker/singularity/.../institute> \
    --input samplesheet.csv \
    --fasta <REF_GENOME> \
@@ -126,7 +126,7 @@ nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
 To include fusion predictions from ctat-lr-fusion in your proteome database, use the `--fusions` flag:
 
 ```bash
-nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
+nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
    -profile <docker/singularity/.../institute> \
    --input samplesheet.csv \
    --fasta <REF_GENOME> \
@@ -140,7 +140,7 @@ Note that when using `--fusions`, your samplesheet must include `fusion` + `tsv`
 To include short-read RNA-seq data for complementary transcript assembly, use the `--short_reads` flag:
 
 ```bash
-nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
+nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
    -profile <docker/singularity/.../institute> \
    --input samplesheet.csv \
    --fasta <REF_GENOME> \
@@ -161,10 +161,10 @@ Short-read transcripts are assembled using StringTie and the resulting ORF predi
 
 ### Long-read assembler selection
 
-By default, the pipeline uses [Bambu](https://github.com/GoekeLab/bambu) for long-read transcript assembly. You can select an alternative assembler using the `--long_read_assembler` parameter:
+By default, the pipeline uses [StringTie 3](https://ccb.jhu.edu/software/stringtie/) for long-read transcript assembly. You can select an alternative assembler using the `--long_read_assembler` parameter:
 
 ```bash
-nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
+nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
    -profile <docker/singularity/.../institute> \
    --input samplesheet.csv \
    --fasta <REF_GENOME> \
@@ -175,14 +175,14 @@ nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
 
 Available options:
 
-- `bambu` (default): Guided and de novo transcript assembly with Bambu. Supports multi-sample merging and novel discovery rate (NDR) tuning.
+- `stringtie` (default): [StringTie 3](https://ccb.jhu.edu/software/stringtie/) for long-read transcript assembly (uses nascent-aware `-N` mode by default; disable with `--stringtie_nascent false`).
+- `bambu`: Guided and de novo transcript assembly with [Bambu](https://github.com/GoekeLab/bambu). Supports multi-sample merging and novel discovery rate (NDR) tuning.
 - `lraa`: [LRAA](https://github.com/TrinityCTAT/LRAA) (Long Read Assembly and Annotation) for transcript assembly.
-- `stringtie`: [StringTie](https://ccb.jhu.edu/software/stringtie/) for long-read transcript assembly.
 
 You can also run multiple assemblers simultaneously by providing a comma-separated list:
 
 ```bash
-nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
+nextflow run kentsislab/proteomegenerator3 -r 1.4.0 \
    -profile <docker/singularity/.../institute> \
    --input samplesheet.csv \
    --fasta <REF_GENOME> \
@@ -191,7 +191,7 @@ nextflow run kentsislab/proteomegenerator3 -r 1.3.2 \
    --long_read_assembler bambu,lraa,stringtie
 ```
 
-When multiple assemblers are selected, assemblies are merged across assemblers into a unified transcriptome before ORF prediction.
+When multiple assemblers are selected, assemblies are merged across assemblers with `stringtie --merge` and curated with SQANTI3 (rules-based filtering by default) before ORF prediction.
 
 To run with the latest version, which may not be stable you can use the `-r dev -latest` flags:
 
@@ -217,10 +217,13 @@ I have highlighted the following options here:
 14. `min_orf_len`: minimum ORF length (in amino acids) for Transdecoder [default: 100]
 15. `min_lr_cts`: minimum full-length read counts for Bambu transcript filtering [default: 1.0]
 16. `min_stringtie_tpm`: minimum TPM for StringTie transcript merging [default: 1.0]
-17. `long_read_assembler`: select the long-read transcript assembler [default: bambu]. Options: `bambu`, `lraa`, `stringtie`.
-18. `orfs_only`: skip assembly and use pre-computed GTFs from the samplesheet (filetype: `gtf`) for ORF prediction only [default: false]
-19. `qc_only`: run only read filtering and QC, skipping assembly and ORF prediction [default: false]
-20. `skip_qc`: skip the QC subworkflow (Samtools Stats, NanoPlot, RSeQC, Picard) entirely [default: false]
+17. `long_read_assembler`: select the long-read transcript assembler [default: stringtie]. Options: `stringtie`, `bambu`, `lraa`.
+18. `stringtie_nascent`: enable StringTie 3 nascent-aware mode (`-N`) for long-read assembly [default: true]. Pass `--stringtie_nascent false` to disable.
+19. `sqanti3_filter_type`: SQANTI3 transcriptome filtering strategy [default: `rules`]. Options: `rules`, `ml`.
+20. `skip_sqanti3`: skip SQANTI3 QC/filter/rescue curation [default: false]
+21. `orfs_only`: skip assembly and use pre-computed GTFs from the samplesheet (filetype: `gtf`) for ORF prediction only [default: false]
+22. `qc_only`: run only read filtering and QC, skipping assembly and ORF prediction [default: false]
+23. `skip_qc`: skip the QC subworkflow (Samtools Stats, NanoPlot, RSeQC, Picard) entirely [default: false]
 
 ## Credits
 

@@ -6,7 +6,7 @@
 %%metro file: report_out | MultiQC Report
 %%metro line: bambu | Bambu | #2196F3
 %%metro line: lraa | LRAA | #2db572
-%%metro line: stie | StringTie2 | #f5a623
+%%metro line: stie | StringTie3 | #f5a623
 %%metro line: fusion | Fusions (optional) | #e63946 | dashed
 %%metro legend: br
 
@@ -40,13 +40,13 @@ graph LR
         %%metro exit: right | bambu, lraa, stie
         bambu_asm[BAMBU]
         lraa_asm[LRAA]
-        stie_asm[STRINGTIE2]
+        stie_asm[STRINGTIE3]
     end
 
     subgraph curation [GTF Merge & Curation]
         %%metro entry: left | bambu, lraa, stie
         %%metro exit: right | bambu, lraa, stie
-        union_merge[LRAA_MERGE\n(union)]
+        union_merge[STRINGTIE_MERGE\n(union)]
         gffcompare_cur[GFFCOMPARE]
         reannotategtf[REANNOTATEGTF]
         sqanti3_qc[SQANTI3 QC]

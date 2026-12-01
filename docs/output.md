@@ -58,10 +58,10 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 
 </details>
 
-[StringTie](https://ccb.jhu.edu/software/stringtie/) long-read mode is an alternative long-read transcript assembler. Select with `--long_read_assembler stringtie`. Short-read and long-read StringTie outputs are published to separate directories.
+[StringTie 3](https://ccb.jhu.edu/software/stringtie/) long-read mode (with nascent-aware `-N` enabled by default; disable with `--stringtie_nascent false`) is an alternative long-read transcript assembler. Select with `--long_read_assembler stringtie`. Short-read and long-read StringTie outputs are published to separate directories (`stringtie_sr/` and `stringtie_lr/`).
 
 > [!NOTE]
-> When multiple assemblers are selected (e.g. `--long_read_assembler bambu,lraa`), assemblies are merged across assemblers via the GTF merge and SQANTI3 curation subworkflow before ORF prediction.
+> When multiple assemblers are selected (e.g. `--long_read_assembler bambu,lraa`), assemblies are merged across assemblers via `STRINGTIE_MERGE` in the GTF merge and SQANTI3 curation subworkflow before ORF prediction.
 
 > [!NOTE]
 > The GTF re-annotation step (assigning reference IDs to exact-match transcripts and tool-specific prefixes to novel transcripts) uses a Go implementation (`bin/reannotate_gtf.go`) for performance. On large cohort-level assemblies (800K+ transcripts), this completes in seconds rather than hours.
@@ -72,13 +72,14 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 <summary>Output files</summary>
 
 - `transcriptome/raw/`
+  - `stringtie_merge/*.gtf`: Union merged GTF from `stringtie --merge` (when merging across assemblers or cohort GTFs)
   - `*.gtf`: Merged and reannotated transcriptome GTF (pre-SQANTI3)
   - `gffcompare/`: Provenance tracking of which assembler(s) contributed each transcript
 - `transcriptome/sqanti3/prefiltered_qc/`
   - `*_classification.txt`: SQANTI3 isoform classification against the reference
   - `*_corrected.gtf` / `*_corrected.fasta`: SQANTI3-corrected transcript models
 - `transcriptome/sqanti3/filter/`
-  - `*_classification.txt`, `*.gtf`: Filtered classification and GTF with artifacts removed (ML or rules-based, see `--sqanti3_filter_type`)
+  - `*_classification.txt`, `*.gtf`: Filtered classification and GTF with artifacts removed (rules-based by default, or ML; see `--sqanti3_filter_type`)
 - `transcriptome/sqanti3/final_transcriptome/`
   - `*.gtf`: Final curated GTF after rescuing discarded reference-matching transcripts
 - `transcriptome/sqanti3/final_qc/`
@@ -86,7 +87,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 
 </details>
 
-[SQANTI3](https://github.com/ConesaLab/SQANTI3) curates the merged, reannotated transcriptome by classifying each isoform against the reference, filtering out likely artifacts (`--sqanti3_filter_type ml` or `rules`), and rescuing discarded transcripts that match reference annotations. Use `--skip_sqanti3` to skip curation and use the reannotated GTF directly, or `--skip_union_assembly` to skip the union merge step across assemblers.
+[SQANTI3](https://github.com/ConesaLab/SQANTI3) curates the merged, reannotated transcriptome by classifying each isoform against the reference, filtering out likely artifacts (`--sqanti3_filter_type rules` by default, or `ml`), and rescuing discarded transcripts that match reference annotations. Use `--skip_sqanti3` to skip curation and use the reannotated GTF directly, or `--skip_union_assembly` to skip the union merge step across assemblers.
 
 ### QC
 
