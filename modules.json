@@ -87,13 +87,14 @@
                     },
                     "stringtie/merge": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "0a76be808b024c5c1d557a8873bd24055733a666",
                         "installed_by": ["modules"]
                     },
                     "stringtie/stringtie": {
                         "branch": "master",
-                        "git_sha": "41dfa3f7c0ffabb96a6a813fe321c6d1cc5b6e46",
-                        "installed_by": ["modules"]
+                        "git_sha": "0a76be808b024c5c1d557a8873bd24055733a666",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/stringtie/stringtie/stringtie-stringtie.diff"
                     },
                     "ucsc/gtftogenepred": {
                         "branch": "master",

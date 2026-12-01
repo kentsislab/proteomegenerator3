@@ -1,10 +1,10 @@
 // Merge per-tool assembler GTFs into a single union assembly,
 // reannotate with reference IDs, track provenance, and curate with SQANTI3.
 //
-// Supports both multi-assembler (LRAA_MERGE → annotate → SQANTI3) and
+// Supports both multi-assembler (STRINGTIE_MERGE → annotate → SQANTI3) and
 // single-assembler (skip merge, annotate → SQANTI3) modes.
 
-include { LRAA_MERGE                          } from '../../../modules/local/lraa/merge/main'
+include { STRINGTIE_MERGE                     } from '../../../modules/nf-core/stringtie/merge/main'
 include { GFFCOMPARE ; GFFCOMPARE as GFFCOMPARE_PROVENANCE } from '../../../modules/nf-core/gffcompare/main'
 include { REANNOTATEGTF                       } from '../../../modules/local/reannotategtf/main'
 include { SQANTI3_QC                          } from '../../../modules/local/sqanti3/qc/main'
@@ -19,7 +19,7 @@ workflow GTF_MERGE_SQANTI {
     ref_fai // channel: path to reference FASTA index
     ref_fasta // val: path to reference genome FASTA
     skip_sqanti3 // val: boolean — skip SQANTI3 QC/filter/rescue
-    skip_union_assembly // val: boolean — skip LRAA_MERGE across assemblers
+    skip_union_assembly // val: boolean — skip STRINGTIE_MERGE across assemblers
 
     main:
     ch_versions = channel.empty()
@@ -43,12 +43,11 @@ workflow GTF_MERGE_SQANTI {
             }
             .set { branch_gtfs }
 
-        // Merge multi-assembler GTFs with LRAA splice graph reconstruction
-        LRAA_MERGE(branch_gtfs.merge, ref_fasta)
-        ch_versions = ch_versions.mix(LRAA_MERGE.out.versions)
+        // Merge multi-assembler GTFs with StringTie --merge
+        STRINGTIE_MERGE(branch_gtfs.merge, [[], []])
 
         // Combine: merged GTFs + single-assembler GTFs (passed through)
-        merged_or_single_gtf = LRAA_MERGE.out.gtf.mix(branch_gtfs.single.map { meta, gtfs -> [meta, gtfs[0]] })
+        merged_or_single_gtf = STRINGTIE_MERGE.out.merged_gtf.mix(branch_gtfs.single.map { meta, gtfs -> [meta, gtfs[0]] })
 
         //
         // Annotate merged GTF against reference

@@ -11,7 +11,7 @@ process SQANTI3_FILTER {
     tuple val(meta), path(classification), path(corrected_gtf)
 
     output:
-    tuple val(meta), path("*_{ML,rules}_classification.txt"), emit: classification
+    tuple val(meta), path("*_{ML,RulesFilter}_classification.txt"), emit: classification
     tuple val(meta), path("*_pass_isoforms.txt"), emit: inclusion_list
     tuple val(meta), path("*.filtered.gtf"), emit: filtered_gtf
     tuple val(meta), path("*randomforest.RData"), emit: random_forest, optional: true
@@ -22,7 +22,7 @@ process SQANTI3_FILTER {
 
     script:
     def args = task.ext.args ?: ''
-    def filter_type = task.ext.filter_type ?: 'ml'
+    def filter_type = task.ext.filter_type ?: 'rules'
     prefix = task.ext.prefix ?: "${meta.id}"
     """
     export TZ=UTC
@@ -42,12 +42,14 @@ process SQANTI3_FILTER {
     """
 
     stub:
+    def filter_type = task.ext.filter_type ?: 'rules'
+    def classif_suffix = filter_type == 'ml' ? 'ML' : 'RulesFilter'
     prefix = task.ext.prefix ?: "${meta.id}"
     """
-    touch ${prefix}_ML_classification.txt
+    touch ${prefix}_${classif_suffix}_classification.txt
     touch ${prefix}_pass_isoforms.txt
     touch ${prefix}.filtered.gtf
-    touch ${prefix}_randomforest.RData
+    ${filter_type == 'ml' ? "touch ${prefix}_randomforest.RData" : ''}
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

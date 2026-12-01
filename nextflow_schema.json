@@ -270,9 +270,9 @@
                 },
                 "sqanti3_filter_type": {
                     "type": "string",
-                    "default": "ml",
+                    "default": "rules",
                     "enum": ["ml", "rules"],
-                    "description": "SQANTI3 filter strategy: 'ml' (machine learning) or 'rules' (rules-based)."
+                    "description": "SQANTI3 filter strategy: 'rules' (rules-based, default) or 'ml' (machine learning)."
                 }
             }
         },
@@ -284,9 +284,14 @@
             "properties": {
                 "long_read_assembler": {
                     "type": "string",
-                    "default": "bambu",
+                    "default": "stringtie",
                     "pattern": "^(bambu|lraa|stringtie)(,(bambu|lraa|stringtie))*$",
                     "description": "Long-read transcript assembler(s) to use. Comma-separated for multiple (e.g. 'bambu,lraa,stringtie')."
+                },
+                "stringtie_nascent": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable StringTie 3 nascent-aware mode (-N) for long-read assembly. Pass --stringtie_nascent false to disable."
                 }
             }
         },
@@ -400,11 +405,11 @@
                 },
                 "skip_union_assembly": {
                     "type": "boolean",
-                    "description": "skip union assembly merge across assemblers (LRAA_MERGE)"
+                    "description": "skip union assembly merge across assemblers (STRINGTIE_MERGE)"
                 },
                 "include_single_exons": {
                     "type": "boolean",
-                    "description": "include single exons in merged gtf"
+                    "description": "include assembled single-exon transcripts (when false, assembled mono-exonic transcripts are filtered out by SQANTI3 while matching reference single-exon transcripts may be retained via rescue)"
                 }
             }
         }
