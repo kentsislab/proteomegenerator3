@@ -82,12 +82,24 @@ nextflow run kentsislab/proteomegenerator3 \
    --orfs_only
 ```
 
-When using `--orfs_only`, your samplesheet must include `gtf` entries with paths to pre-computed GTF files. BAM/CRAM entries are not required.
+When using `--orfs_only`, your samplesheet must include `gtf` entries with paths to pre-computed GTF files. BAM/CRAM entries are optional: if `long_read` `bam`/`cram` entries are included and `--trim_terminal_exons` is enabled (the default), terminal exons are trimmed against the exact-intron-chain full-length read ends before SQANTI3 curation and ORF prediction.
 
 By default, if multiple GTFs are provided, they are merged into a cohort-level transcriptome before ORF prediction. Use `--skip_multisample` to process each GTF independently.
 
 > [!NOTE]
 > Bambu-specific parameters (`--NDR`, `--recommended_NDR`, `--skip_preprocessing`) only apply when `--long_read_assembler bambu` is selected.
+
+## Terminal-exon trimming
+
+StringTie 3 long-read assemblies and multi-sample `stringtie --merge` unions can stretch 5' and 3' terminal exons to the outermost single supporting read. By default (`--trim_terminal_exons true`), whenever `long_read` BAM or CRAM files are provided in the samplesheet, the pipeline trims terminal exons to the [LAPA](https://github.com/mortazavilab/lapa)-like (Çelik & Mortazavi, bioRxiv 2022, [doi:10.1101/2022.11.08.515683](https://doi.org/10.1101/2022.11.08.515683)) 5-bp Gaussian-smoothed mode of exact-intron-chain full-length (FL) read ends prior to SQANTI3 curation and ORF prediction:
+
+- `--trim_terminal_exons` (default: `true`): enable or disable terminal-exon trimming (`--trim_terminal_exons false` to disable)
+- `--trim_min_fl_reads` (default: `3`): minimum exact-intron-chain FL reads required to trim a transcript
+- `--trim_min_exon_len` (default: `25`): minimum terminal exon length (bp) after trimming
+- `--trim_window` (default: `5`): Gaussian smoothing window half-width (bp) for peak calling
+- `--trim_std` (default: `1.0`): Gaussian smoothing standard deviation (bp)
+
+Transcripts with fewer than `--trim_min_fl_reads` supporting FL reads (or GTFs supplied in `--orfs_only` mode without corresponding alignments) pass through untrimmed.
 
 ## Transcriptome curation (SQANTI3)
 

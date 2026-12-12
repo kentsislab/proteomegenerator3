@@ -292,6 +292,35 @@
                     "type": "boolean",
                     "default": true,
                     "description": "Enable StringTie 3 nascent-aware mode (-N) for long-read assembly. Pass --stringtie_nascent false to disable."
+                },
+                "trim_terminal_exons": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Trim outer terminal exon boundaries using CRAM/BAM-native 5-bp Gaussian-smoothed FL read-end peaks (LAPA-like). Automatically skipped if no long_read BAM/CRAM alignments are supplied."
+                },
+                "trim_min_fl_reads": {
+                    "type": "integer",
+                    "default": 3,
+                    "minimum": 1,
+                    "description": "Minimum pooled exact-intron-chain full-length (FL) reads required to trim a transcript's terminal exons."
+                },
+                "trim_min_exon_len": {
+                    "type": "integer",
+                    "default": 25,
+                    "minimum": 1,
+                    "description": "Minimum allowed terminal exon length (bp) after outer boundary clipping."
+                },
+                "trim_window": {
+                    "type": "integer",
+                    "default": 5,
+                    "minimum": 1,
+                    "description": "Gaussian smoothing kernel window width (bp) for FL read-end peak calling."
+                },
+                "trim_std": {
+                    "type": "number",
+                    "default": 1.0,
+                    "exclusiveMinimum": 0,
+                    "description": "Gaussian smoothing kernel standard deviation (bp) for FL read-end peak calling."
                 }
             }
         },

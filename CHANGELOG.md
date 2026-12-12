@@ -5,6 +5,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-11
+
+### Added
+
+- CRAM/BAM-native terminal-exon TSS/TES trimming (`EXTRACT_FL_READ_ENDS` + `TRIM_GTF_TERMINAL_EXONS`) running before SQANTI3 curation and ORF prediction when `--trim_terminal_exons` is enabled (default: `true` whenever long-read alignments are supplied).
+- Exact intron-chain full-length (FL) read-end extraction (`bin/extract_fl_read_ends.py`) and LAPA-like 5-bp Gaussian-smoothed mode peak trimming (`bin/trim_gtf_terminal_exons.py`) with conservative outer tie-breaking, mono-exon inverted-peak pass-through, and informational poly(A)/PAS reporting (`transcriptome/trimmed/*.trim_terminal_exons.tsv`).
+- CLI parameters `--trim_terminal_exons` (default: `true`), `--trim_min_fl_reads` (default: `3`), `--trim_min_exon_len` (default: `25`), `--trim_window` (default: `5`), and `--trim_std` (default: `1.0`).
+- Support for optional `long_read` `bam`/`cram` rows in `--orfs_only` samplesheets so pre-computed GTFs can be trimmed against alignments before SQANTI3 and ORF prediction.
+- Unit test suite in `tests/python/test_trim_terminal_exons.py`.
+
 ## [1.4.0] - 2026-11-30
 
 ### Added

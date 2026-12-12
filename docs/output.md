@@ -11,6 +11,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Bambu](#bambu) - Read class generation, transcript assembly, and quantification
 - [LRAA](#lraa) - Long-read assembly and annotation (alternative assembler)
 - [StringTie](#stringtie) - Long-read transcript assembly (alternative assembler)
+- [Terminal-exon trimming](#terminal-exon-trimming) - CRAM/BAM-native TSS/TES trimming prior to SQANTI3
 - [SQANTI3](#sqanti3) - Transcriptome curation (QC, filtering, and rescue)
 - [QC](#qc) - BAM quality control (Samtools Stats, NanoPlot, RSeQC, Picard)
 - [Transdecoder](#transdecoder) - ORF prediction
@@ -65,6 +66,19 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 
 > [!NOTE]
 > The GTF re-annotation step (assigning reference IDs to exact-match transcripts and tool-specific prefixes to novel transcripts) uses a Go implementation (`bin/reannotate_gtf.go`) for performance. On large cohort-level assemblies (800K+ transcripts), this completes in seconds rather than hours.
+
+### Terminal-exon trimming
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `transcriptome/trimmed/`
+  - `*.trimmed.gtf`: Transcriptome GTF with terminal exons trimmed to the 5-bp Gaussian-smoothed mode of exact-intron-chain full-length read ends
+  - `*.trim_terminal_exons.tsv`: Per-transcript trimming report (original and trimmed TSS/TES coordinates, FL read counts, poly(A) read counts, and canonical/12-hexamer PAS flags)
+
+</details>
+
+When `--trim_terminal_exons` is enabled (default: `true`) and long-read BAM/CRAM alignments are supplied, `EXTRACT_FL_READ_ENDS` and `TRIM_GTF_TERMINAL_EXONS` refine terminal exon boundaries prior to SQANTI3 curation and ORF prediction.
 
 ### SQANTI3
 
